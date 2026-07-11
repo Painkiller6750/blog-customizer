@@ -5,15 +5,49 @@
 	box-sizing: border-box;
 	width: 210px;
 	height: 50px;
+	color: inherit;
 	text-align: center;
 	border: 1px solid #000000;
 	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.button:active {
-	background: var(--gold, #ffc802);
+/* «Применить» */
+
+.primary {
+	color: #000000;
+	background-color: #ffc802;
+
+	&:hover {
+		color: #000000;
+		background-color: #ffedab;
+	}
+
+	&:active {
+		color: #000000;
+		background-color: #ffd980;
+	}
 }
 
-.button:hover {
-	background: var(--gold, #ffc802);
+/* «Сбросить» */
+
+.secondary {
+	color: #000000;
+	background-color: transparent;
+
+	&:hover {
+		background-color: #000000;
+
+		* {
+			color: #ffffff !important;
+		}
+	}
+
+	&:active {
+		background-color: #1a1a1a;
+
+		* {
+			color: #ffffff !important;
+		}
+	}
 }

@@ -21,7 +21,7 @@ export const ArrowButton: ArrowButton = ({ willCloseOnClick, onClick }) => {
 			onClick={onClick}>
 			<img
 				src={arrow}
-				alt='иконка стрелочки'
+				alt='изображение стрелки'
 				className={clsx(styles.arrow, willCloseOnClick && styles.arrow_open)}
 			/>
 		</div>

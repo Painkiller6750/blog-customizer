@@ -32,7 +32,7 @@
 	cursor: pointer;
 }
 
-/* del the last border to avoid double one */
+/* del the last group border to avoid double border effect  */
 
 .item:last-child .label {
 	border: none;
@@ -40,7 +40,7 @@
 
 .label:hover,
 .item[data-checked='true'] .label:hover {
-	background: var(--gold, #ffc802);
+	background: #ffedab;
 }
 
 .item[data-checked='true'] .label {

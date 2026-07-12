@@ -19,7 +19,6 @@ const articleStateToStyle = (articleState: ArticleStateType) => ({
 });
 
 export const App = () => {
-	// article style
 	const [articleStyleState, setArticleStyleState] =
 		useState<ArticleStateType>(defaultArticleState);
 
@@ -27,8 +26,7 @@ export const App = () => {
 		<div
 			className={clsx(styles.main)}
 			style={articleStateToStyle(articleStyleState) as CSSProperties}>
-			<ArticleParamsForm
-				setArticleStyleState={setArticleStyleState}></ArticleParamsForm>
+			<ArticleParamsForm setArticleStyleState={setArticleStyleState} />
 			<Article />
 		</div>
 	);

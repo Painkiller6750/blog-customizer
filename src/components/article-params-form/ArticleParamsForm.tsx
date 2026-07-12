@@ -26,12 +26,15 @@ type ArticleParamsForm = (props: {
 export const ArticleParamsForm: ArticleParamsForm = ({
 	setArticleStyleState,
 }) => {
-	// user-entered style
+	// 1. Состояние формы. Инициализируем ОДИН РАЗ при создании компонента.
+	// Мы не передаем initialState как проп, чтобы избежать сброса при ререндере App.
 	const [inputArticleStyleState, setInputArticleStyleState] =
 		useState<ArticleStateType>(defaultArticleState);
-	// visibility
+
+	// 2. Состояние видимости
 	const [isOpened, setIsOpened] = useState<boolean>(false);
-	// link to the container element
+
+	// 3. Ссылка на контейнер
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
 	useModalClose({
@@ -40,26 +43,30 @@ export const ArticleParamsForm: ArticleParamsForm = ({
 		containerRef,
 	});
 
+	// 4. Обработчик "Применить"
 	const handleApplyClick = () => {
-		//const fakeEvent = { preventDefault: () => {} } as React.FormEvent<HTMLFormElement>;
-
+		// Применяем текущее состояние формы к статье
 		setArticleStyleState(inputArticleStyleState);
 		setIsOpened(false);
 	};
 
+	// 5. Обработчик "Сбросить"
 	const handleResetClick = () => {
+		// Сбрасываем форму к дефолту
 		setInputArticleStyleState(defaultArticleState);
+		// И сразу применяем дефолт к статье
 		setArticleStyleState(defaultArticleState);
 		setIsOpened(false);
 	};
 
+	// 6. Обработчик выбора опции
 	const onOptionSelected =
 		(optionName: keyof ArticleStateType) =>
 		(selected: OptionType): void => {
-			setInputArticleStyleState({
-				...inputArticleStyleState,
+			setInputArticleStyleState((prev) => ({
+				...prev,
 				[optionName]: selected,
-			});
+			}));
 		};
 
 	return (
@@ -70,7 +77,8 @@ export const ArticleParamsForm: ArticleParamsForm = ({
 			/>
 			<aside
 				className={clsx(styles.container, isOpened && styles.container_open)}>
-				<form className={styles.form}>
+				{/* ВАЖНО: Убедись, что здесь нет onSubmit, который перезагружает страницу */}
+				<form className={styles.form} onSubmit={(e) => e.preventDefault()}>
 					<Text size={31} weight={800} uppercase>
 						Задайте параметры
 					</Text>
@@ -108,15 +116,18 @@ export const ArticleParamsForm: ArticleParamsForm = ({
 						onChange={onOptionSelected('contentWidth')}
 					/>
 					<div className={styles.bottomContainer}>
-						<Button
-							title='Применить'
-							variant='primary'
-							onClick={handleApplyClick}
-						/>
+						{/* Порядок: Сначала Сбросить, потом Применить */}
 						<Button
 							title='Сбросить'
-							variant='secondary'
+							htmlType='reset'
+							type='clear'
 							onClick={handleResetClick}
+						/>
+						<Button
+							title='Применить'
+							htmlType='submit'
+							type='apply'
+							onClick={handleApplyClick}
 						/>
 					</div>
 				</form>
